@@ -11,8 +11,8 @@ WORKDIR /app
 COPY package*.json ./
 COPY prisma ./prisma/
 
-# Instalar dependências
-RUN npm ci --only=production && npm cache clean --force
+# Instalar todas as dependências (incluindo devDependencies para o build)
+RUN npm ci && npm cache clean --force
 
 # Copiar código fonte
 COPY . .
