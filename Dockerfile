@@ -55,4 +55,4 @@ RUN chmod +x /app/docker-entrypoint.sh
 
 # Comando de inicialização
 ENTRYPOINT ["/app/docker-entrypoint.sh"]
-CMD ["node", "--loader", "tsx", "server/index.ts"]
+CMD ["npm", "start"]
