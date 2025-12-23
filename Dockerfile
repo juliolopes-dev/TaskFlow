@@ -31,13 +31,16 @@ RUN apk add --no-cache postgresql-client
 
 WORKDIR /app
 
-# Copiar node_modules e arquivos necessários do builder
-COPY --from=builder /app/node_modules ./node_modules
+# Copiar package.json e instalar apenas dependências de produção
+COPY --from=builder /app/package*.json ./
+RUN npm ci --only=production && npm cache clean --force
+
+# Copiar arquivos necessários do builder
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/server ./server
 COPY --from=builder /app/prisma ./prisma
-COPY --from=builder /app/package*.json ./
 COPY --from=builder /app/prisma.config.ts ./
+COPY --from=builder /app/generated ./generated
 
 # Criar diretório para servir arquivos estáticos
 RUN mkdir -p /app/public
